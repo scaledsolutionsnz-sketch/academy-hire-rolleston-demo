@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leave a Review – Academy Hire Rolleston</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8f7f4;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.25rem; color: #1c2333; margin-bottom: 2rem; }
+    .logo span { color: #f59e0b; }
+    h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.625rem; color: #1c2333; margin-bottom: 0.5rem; }
+    p { color: #64748b; font-size: 0.9375rem; line-height: 1.65; margin-bottom: 2.25rem; }
+    .stars { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+    .star-btn {
+      background: none; border: none; cursor: pointer;
+      font-size: 3rem; transition: transform 0.15s ease, filter 0.15s ease;
+      filter: grayscale(1) opacity(0.35);
+      padding: 0.25rem;
+    }
+    .star-btn:hover, .star-btn.hovered, .star-btn.selected {
+      transform: scale(1.15);
+      filter: grayscale(0) opacity(1);
+    }
+    .star-label { font-size: 0.875rem; color: #94a3b8; min-height: 1.5em; margin-bottom: 1.75rem; }
+    .back-link { display: inline-block; margin-top: 1.25rem; color: #94a3b8; font-size: 0.8125rem; text-decoration: none; }
+    .back-link:hover { color: #1c2333; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">Academy<span>Hire</span></div>
+    <h1>How did we do?</h1>
+    <p>Your feedback helps us improve and helps others in Rolleston find us. Tap the stars to rate your experience.</p>
+
+    <div class="stars" id="stars">
+      <button class="star-btn" data-value="1" aria-label="1 star">⭐</button>
+      <button class="star-btn" data-value="2" aria-label="2 stars">⭐</button>
+      <button class="star-btn" data-value="3" aria-label="3 stars">⭐</button>
+      <button class="star-btn" data-value="4" aria-label="4 stars">⭐</button>
+      <button class="star-btn" data-value="5" aria-label="5 stars">⭐</button>
+    </div>
+    <p class="star-label" id="star-label">Tap a star to rate</p>
+
+    <a href="index.html" class="back-link">← Back to Academy Hire</a>
+  </div>
+
+  <script>
+    const GOOGLE_REVIEW_URL = "https://www.google.com/maps/search/Academy+Hire+Rolleston+@-43.5925,172.3788";
+    const btns = document.querySelectorAll('.star-btn');
+    const label = document.getElementById('star-label');
+    const labels = ['', 'Poor', 'Below average', 'Average', 'Good', 'Excellent!'];
+
+    btns.forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+        const v = +btn.dataset.value;
+        btns.forEach(b => b.classList.toggle('hovered', +b.dataset.value <= v));
+        label.textContent = labels[v];
+      });
+      btn.addEventListener('mouseleave', () => {
+        btns.forEach(b => b.classList.remove('hovered'));
+        label.textContent = 'Tap a star to rate';
+      });
+      btn.addEventListener('click', () => {
+        const v = +btn.dataset.value;
+        if (v >= 4) {
+          window.location.href = GOOGLE_REVIEW_URL;
+        } else {
+          window.location.href = 'private.html';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

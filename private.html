@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Share Feedback – Academy Hire Rolleston</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8f7f4;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+    }
+    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.25rem; color: #1c2333; margin-bottom: 2rem; text-align: center; }
+    .logo span { color: #f59e0b; }
+    h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; color: #1c2333; margin-bottom: 0.5rem; }
+    .intro { color: #64748b; font-size: 0.9375rem; line-height: 1.65; margin-bottom: 2rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: 0.8125rem; font-weight: 600; color: #64748b; margin-bottom: 0.4rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.75rem 1rem;
+      border: 1.5px solid #e2e8f0; border-radius: 8px;
+      font-family: 'Inter', sans-serif; font-size: 0.9375rem;
+      color: #1e293b; background: #f8f7f4; outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245,158,11,0.1);
+    }
+    .form-group textarea { height: 120px; resize: vertical; }
+    .btn {
+      width: 100%; height: 52px;
+      background: #f59e0b; color: #1c2333;
+      border: none; border-radius: 8px;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem;
+      cursor: pointer; transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn:hover { background: #d97706; }
+    .back-link { display: block; text-align: center; margin-top: 1.25rem; color: #94a3b8; font-size: 0.8125rem; text-decoration: none; }
+    .back-link:hover { color: #1c2333; }
+    /* Success state */
+    .success { display: none; text-align: center; padding: 1rem 0; }
+    .success-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+    .success h2 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: #1c2333; margin-bottom: 0.75rem; }
+    .success p { color: #64748b; font-size: 0.9375rem; line-height: 1.65; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">Academy<span>Hire</span></div>
+
+    <div id="form-section">
+      <h1>We'd love to hear from you.</h1>
+      <p class="intro">We're sorry your experience wasn't perfect. Please share your feedback below — we'll use it to improve.</p>
+
+      <form action="https://api.staticforms.xyz/submit" method="post" id="feedback-form">
+        <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6" />
+        <input type="hidden" name="subject" value="Academy Hire – Private Feedback" />
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" name="name" placeholder="Your name" required />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Your Rating</label>
+          <select name="rating" required>
+            <option value="" disabled selected>Select a rating</option>
+            <option value="1 star">1 Star – Poor</option>
+            <option value="2 stars">2 Stars – Below Average</option>
+            <option value="3 stars">3 Stars – Average</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>What could we have done better?</label>
+          <textarea name="message" placeholder="Tell us what happened and how we can improve…" required></textarea>
+        </div>
+        <button type="submit" class="btn">Send Feedback →</button>
+      </form>
+      <a href="index.html" class="back-link">← Back to Academy Hire</a>
+    </div>
+
+    <div class="success" id="success-section">
+      <div class="success-icon">🙏</div>
+      <h2>Thank you for your feedback.</h2>
+      <p>We genuinely appreciate you taking the time to let us know. Your feedback helps us improve our service for everyone in Rolleston.</p>
+      <a href="index.html" class="back-link" style="margin-top:1.75rem;">← Back to Academy Hire</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('feedback-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const form = this;
+      const data = new FormData(form);
+      fetch('https://api.staticforms.xyz/submit', { method: 'POST', body: data })
+        .finally(() => {
+          document.getElementById('form-section').style.display = 'none';
+          document.getElementById('success-section').style.display = 'block';
+        });
+    });
+  </script>
+</body>
+</html>
